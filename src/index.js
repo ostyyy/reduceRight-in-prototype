@@ -30,6 +30,10 @@ function MyArrayPrototype() {
     };
 
     this.reduceRight = function (callback, initialValue) {
+        if (this.length === 0 && arguments.length < 2) {
+            throw new TypeError('Empty array with no initial value');
+        }
+
         let accum;
         let start = this.length - 1;
 
