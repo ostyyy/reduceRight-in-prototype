@@ -8,6 +8,10 @@ function MyArray(...args) {
     }
 }
 
+MyArray.isMyArray = function (obj) {
+    return obj instanceof MyArray;
+};
+
 MyArray.prototype = new MyArrayPrototype();
 
 function MyArrayPrototype() {
@@ -51,10 +55,27 @@ function MyArrayPrototype() {
         return accum;
     };
 
-    this.forEach = function (fn) {
+    this.forEach = function (callback) {
         for (let i = 0; i < this.length; i++) {
-            fn(this[i], i, this);
+            callback(this[i], i, this);
         }
+    };
+
+    this.concat = function (...args) {
+        const result = new MyArray();
+
+        this.forEach((item) => result.push(item));
+
+        for (let i = 0; i < args.length; i++) {
+            if (MyArray.isMyArray(args[i])) {
+                args[i].forEach((subItem) => {
+                    result.push(subItem);
+                });
+            } else {
+                result.push(args[i]);
+            }
+        }
+        return result;
     };
 }
 
