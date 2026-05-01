@@ -20,6 +20,15 @@ function MyArrayPrototype() {
         return this.length;
     };
 
+    this.pop = function () {
+        if (this.length === 0) return;
+
+        const lastItem = this[this.length - 1];
+        delete this[--this.length];
+
+        return lastItem;
+    };
+
     this.reduceRight = function (callback, initialValue) {
         let accum;
         let start = this.length - 1;
