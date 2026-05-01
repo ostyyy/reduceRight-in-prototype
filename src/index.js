@@ -20,10 +20,31 @@ function MyArrayPrototype() {
         return this.length;
     };
 
+    this.reduceRight = function (callback, initialValue) {
+        let accum;
+        let start = this.length - 1;
+
+        if (arguments.length >= 2) {
+            accum = initialValue;
+            for (let i = this.length - 1; i >= 0; i--) {
+                accum = callback(accum, this[i], i, this);
+            }
+        } else {
+            accum = this[this.length - 1];
+            for (let i = this.length - 2; i >= 0; i--) {
+                accum = callback(accum, this[i], i, this);
+            }
+        }
+        return accum;
+    };
 }
 
 const arr = new MyArray(2, 4, 6, 12, 15, 22, 44);
 
 console.log(arr);
 
+const result1 = arr.reduceRight((a, b) => a + b);
+const result2 = arr.reduceRight((a, b) => a * b, 1000);
 
+console.log(`reduceRight: ${result1}`);
+console.log(`reduceRight: ${result2}`);
