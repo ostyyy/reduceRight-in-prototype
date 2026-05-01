@@ -50,6 +50,12 @@ function MyArrayPrototype() {
         }
         return accum;
     };
+
+    this.forEach = function (fn) {
+        for (let i = 0; i < this.length; i++) {
+            fn(this[i], i, this);
+        }
+    };
 }
 
 const arr = new MyArray(2, 4, 6, 12, 15, 22, 44);
