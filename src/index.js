@@ -77,6 +77,20 @@ function MyArrayPrototype() {
         }
         return result;
     };
+
+    this.flat = function (depth = 1) {
+        let result = new MyArray();
+
+        this.forEach((item) => {
+            if (MyArray.isMyArray(item) && depth > 0) {
+                result = result.concat(item.flat(depth - 1));
+            } else {
+                result.push(item);
+            }
+        });
+
+        return result;
+    };
 }
 
 const arr = new MyArray(2, 4, 6, 12, 15, 22, 44);
@@ -88,3 +102,12 @@ const result2 = arr.reduceRight((a, b) => a * b, 1000);
 
 console.log(`reduceRight: ${result1}`);
 console.log(`reduceRight: ${result2}`);
+
+const myArr = new MyArray(
+    'AAA',
+    'BBB',
+    'CCC',
+    new MyArray(66, 44, 27, new MyArray(555, 787, 444)),
+);
+console.log(myArr.flat(1));
+console.log(myArr.flat(2));
